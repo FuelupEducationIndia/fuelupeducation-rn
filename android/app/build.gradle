@@ -136,6 +136,7 @@ android {
         versionCode 1
         versionName "1.0"
          missingDimensionStrategy 'react-native-camera', 'general'
+         vectorDrawables.useSupportLibrary = true
     }
     splits {
         abi {
@@ -221,3 +222,7 @@ task copyDownloadableDepsToLibs(type: Copy) {
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
